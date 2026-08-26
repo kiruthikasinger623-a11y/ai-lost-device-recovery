@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📱 My Device Reports</h1>
+
+
+    {% if reports %}
+
+        {% for device in reports %}
+
+            <div class="device-card">
+
+                {% if device.status == "LOST" %}
+
+                    <h2>🔴 Lost Device</h2>
+
+                {% else %}
+
+                    <h2>🟢 Found Device</h2>
+
+                {% endif %}
+
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=device.image_filename) }}"
+                    class="device-image"
+                    alt="Device"
+                >
+
+
+                <p>
+                    <b>Report ID:</b>
+                    #{{ device.id }}
+                </p>
+
+                <p>
+                    <b>Device:</b>
+                    {{ device.device_type }}
+                </p>
+
+                <p>
+                    <b>Brand:</b>
+                    {{ device.brand }}
+                </p>
+
+                <p>
+                    <b>Model:</b>
+                    {{ device.model }}
+                </p>
+
+                <p>
+                    <b>Color:</b>
+                    {{ device.color }}
+                </p>
+
+
+                <a href="/match/{{ device.id }}">
+
+                    <button>
+                        🤖 Find Possible Matches
+                    </button>
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="device-card">
+
+            <h2>No reports yet.</h2>
+
+            <p>
+                Submit a Lost or Found device report first.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/">
+        <button>← Home</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Recovery Cases</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📩 My Recovery Cases</h1>
+
+
+    {% if cases %}
+
+        {% for case in cases %}
+
+            <div class="device-card">
+
+                <h2>
+                    {{ case.case_code }}
+                </h2>
+
+                <p>
+                    <b>Lost Report:</b>
+                    #{{ case.lost_device_id }}
+                </p>
+
+                <p>
+                    <b>Found Report:</b>
+                    #{{ case.found_device_id }}
+                </p>
+
+                <p>
+                    <b>Status:</b>
+                    {{ case.status }}
+                </p>
+
+
+                <a href="/case/{{ case.id }}">
+
+                    <button>
+                        🔎 View Case
+                    </button>
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="device-card">
+
+            <h2>No recovery cases yet.</h2>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="/">
+        <button>← Home</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

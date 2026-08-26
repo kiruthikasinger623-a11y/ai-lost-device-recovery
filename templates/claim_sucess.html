@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recovery Request Created</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        ✅ Recovery Request Created
+    </h1>
+
+
+    <div class="device-card">
+
+        <h2>
+            Recovery Case
+        </h2>
+
+        <h2>
+            {{ recovery_case.case_code }}
+        </h2>
+
+        <p>
+            <b>Lost Report:</b>
+            #{{ lost_device.id }}
+        </p>
+
+        <p>
+            <b>Found Report:</b>
+            #{{ found_device.id }}
+        </p>
+
+        <p>
+            <b>Status:</b>
+            🟡 {{ recovery_case.status }}
+        </p>
+
+        <p>
+            Your request has been sent to the
+            person who reported the found device.
+        </p>
+
+        <p>
+            Contact details remain private until
+            the request is accepted.
+        </p>
+
+    </div>
+
+
+    <a href="/case/{{ recovery_case.id }}">
+
+        <button>
+            🔎 View Recovery Case
+        </button>
+
+    </a>
+
+
+    <a href="/dashboard">
+
+        <button>
+            📊 Dashboard
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

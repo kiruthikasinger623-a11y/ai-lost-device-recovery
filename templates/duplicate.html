@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Duplicate Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚠️ Duplicate Report</h1>
+
+    <div class="device-card">
+
+        <h2>
+            This device is already reported.
+        </h2>
+
+        <p>
+            <b>Status:</b>
+            {{ device.status }}
+        </p>
+
+        <p>
+            <b>Device:</b>
+            {{ device.device_type }}
+        </p>
+
+        <p>
+            <b>Brand:</b>
+            {{ device.brand }}
+        </p>
+
+        <p>
+            <b>Model:</b>
+            {{ device.model }}
+        </p>
+
+        <p>
+            <b>Color:</b>
+            {{ device.color }}
+        </p>
+
+    </div>
+
+    <a href="/devices">
+        <button>
+            📱 View Device Reports
+        </button>
+    </a>
+
+    <a href="/">
+        <button>
+            ← Go Home
+        </button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

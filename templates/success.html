@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Report Submitted</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>✅ Report Submitted Successfully!</h1>
+
+
+        {% if device.status == "LOST" %}
+
+            <h2>🔴 Lost Device Report</h2>
+
+        {% else %}
+
+            <h2>🟢 Found Device Report</h2>
+
+        {% endif %}
+
+
+        <p>
+            <b>Device Type:</b>
+            {{ device.device_type }}
+        </p>
+
+
+        <p>
+            <b>Brand:</b>
+            {{ device.brand }}
+        </p>
+
+
+        <p>
+            <b>Model:</b>
+            {{ device.model }}
+        </p>
+
+
+        <p>
+            <b>Color:</b>
+            {{ device.color }}
+        </p>
+
+
+        <p>
+            Your device report has been saved.
+        </p>
+
+
+        <a href="/">
+            <button>Submit Another Report</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>

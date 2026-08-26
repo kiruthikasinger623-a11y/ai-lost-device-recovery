@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Device Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📱 Device Reports
+    </h1>
+
+
+    <!-- SEARCH & FILTER -->
+
+    <form
+        method="GET"
+        action="/devices"
+    >
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search brand, model or color"
+            value="{{ search }}"
+        >
+
+
+        <select name="status">
+
+            <option value="">
+                All Status
+            </option>
+
+            <option
+                value="LOST"
+                {% if status == "LOST" %}
+                selected
+                {% endif %}
+            >
+                🔴 Lost
+            </option>
+
+            <option
+                value="FOUND"
+                {% if status == "FOUND" %}
+                selected
+                {% endif %}
+            >
+                🟢 Found
+            </option>
+
+        </select>
+
+
+        <select name="device_type">
+
+            <option value="">
+                All Devices
+            </option>
+
+            <option
+                value="Mobile Phone"
+                {% if device_type == "Mobile Phone" %}
+                selected
+                {% endif %}
+            >
+                Mobile Phone
+            </option>
+
+            <option
+                value="Laptop"
+                {% if device_type == "Laptop" %}
+                selected
+                {% endif %}
+            >
+                Laptop
+            </option>
+
+            <option
+                value="Tablet"
+                {% if device_type == "Tablet" %}
+                selected
+                {% endif %}
+            >
+                Tablet
+            </option>
+
+            <option
+                value="Headphones"
+                {% if device_type == "Headphones" %}
+                selected
+                {% endif %}
+            >
+                Headphones
+            </option>
+
+            <option
+                value="Smartwatch"
+                {% if device_type == "Smartwatch" %}
+                selected
+                {% endif %}
+            >
+                Smartwatch
+            </option>
+
+        </select>
+
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+    </form>
+
+
+    <br>
+
+
+    {% if devices %}
+
+        {% for device in devices %}
+
+            <div class="device-card">
+
+                {% if device.status == "LOST" %}
+
+                    <h2>
+                        🔴 Lost Device
+                    </h2>
+
+                {% else %}
+
+                    <h2>
+                        🟢 Found Device
+                    </h2>
+
+                {% endif %}
+
+
+                <!-- REAL IMAGE PREVIEW -->
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=device.image_filename) }}"
+                    alt="{{ device.brand }} {{ device.model }}"
+                    class="device-image"
+                >
+
+
+                <p>
+                    <b>Device:</b>
+                    {{ device.device_type }}
+                </p>
+
+
+                <p>
+                    <b>Brand:</b>
+                    {{ device.brand }}
+                </p>
+
+
+                <p>
+                    <b>Model:</b>
+                    {{ device.model }}
+                </p>
+
+
+                <p>
+                    <b>Color:</b>
+                    {{ device.color }}
+                </p>
+
+
+                <a href="/match/{{ device.id }}">
+
+                    <button>
+                        🤖 Find Possible Matches
+                    </button>
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="device-card">
+
+            <h2>
+                😕 No devices found
+            </h2>
+
+            <p>
+                Try a different search or filter.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <br>
+
+
+    <a href="/">
+
+        <button>
+            ← Home
+        </button>
+
+    </a>
+
+
+    <a href="/dashboard">
+
+        <button>
+            📊 Dashboard
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

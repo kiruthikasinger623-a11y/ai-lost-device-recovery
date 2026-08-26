@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        👨‍💼 Admin Dashboard
+    </h1>
+
+    <p>
+        Manage lost, found and recovery cases.
+    </p>
+
+
+    <div class="device-card">
+
+        <h2>
+            📊 Device Statistics
+        </h2>
+
+        <p>
+            <b>Total Reports:</b>
+            {{ total_devices }}
+        </p>
+
+        <p>
+            🔴 <b>Lost:</b>
+            {{ lost_count }}
+        </p>
+
+        <p>
+            🟢 <b>Found:</b>
+            {{ found_count }}
+        </p>
+
+    </div>
+
+
+    <div class="device-card">
+
+        <h2>
+            📩 Recovery Statistics
+        </h2>
+
+        <p>
+            🟡 <b>Pending:</b>
+            {{ pending_cases }}
+        </p>
+
+        <p>
+            🟢 <b>Approved:</b>
+            {{ approved_cases }}
+        </p>
+
+        <p>
+            🔴 <b>Rejected:</b>
+            {{ rejected_cases }}
+        </p>
+
+        <p>
+            ✅ <b>Recovered:</b>
+            {{ recovered_cases }}
+        </p>
+
+    </div>
+
+
+    <h2>
+        📋 Recovery Cases
+    </h2>
+
+
+    {% if cases %}
+
+        {% for case in cases %}
+
+            <div class="device-card">
+
+                <h3>
+                    {{ case.case_code }}
+                </h3>
+
+                <p>
+                    <b>Lost Report:</b>
+                    #{{ case.lost_device_id }}
+                </p>
+
+                <p>
+                    <b>Found Report:</b>
+                    #{{ case.found_device_id }}
+                </p>
+
+                <p>
+                    <b>Requester:</b>
+                    {{ case.requester_name }}
+                </p>
+
+                <p>
+                    <b>Status:</b>
+                    {{ case.status }}
+                </p>
+
+
+                <a href="/case/{{ case.id }}">
+
+                    <button>
+                        🔎 View Case
+                    </button>
+
+                </a>
+
+
+                {% if case.status == "PENDING" %}
+
+                    <a href="/admin/case/{{ case.id }}/approve">
+
+                        <button>
+                            ✅ Approve
+                        </button>
+
+                    </a>
+
+
+                    <a href="/admin/case/{{ case.id }}/reject">
+
+                        <button>
+                            ❌ Reject
+                        </button>
+
+                    </a>
+
+
+                {% elif case.status == "APPROVED" %}
+
+                    <a href="/admin/case/{{ case.id }}/recover">
+
+                        <button>
+                            ✅ Mark as Recovered
+                        </button>
+
+                    </a>
+
+
+                {% elif case.status == "RECOVERED" %}
+
+                    <p>
+                        🎉 Device Recovery Completed
+                    </p>
+
+
+                {% elif case.status == "REJECTED" %}
+
+                    <p>
+                        ❌ Recovery request rejected.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="device-card">
+
+            <h2>
+                No recovery cases yet.
+            </h2>
+
+        </div>
+
+    {% endif %}
+
+
+    <br>
+
+
+    <a href="/devices">
+
+        <button>
+            📱 View Devices
+        </button>
+
+    </a>
+
+
+    <a href="/admin/logout">
+
+        <button>
+            🚪 Logout
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recovery Case</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        🔐 Recovery Case
+    </h1>
+
+
+    <div class="device-card">
+
+        <h2>
+            {{ recovery_case.case_code }}
+        </h2>
+
+        <p>
+            <b>Status:</b>
+            {{ recovery_case.status }}
+        </p>
+
+        <p>
+            <b>Lost Report:</b>
+            #{{ recovery_case.lost_device_id }}
+        </p>
+
+        <p>
+            <b>Found Report:</b>
+            #{{ recovery_case.found_device_id }}
+        </p>
+
+    </div>
+
+
+    <div class="device-card">
+
+        <h2>
+            🔴 Lost Device
+        </h2>
+
+        <p>
+            {{ lost_device.brand }}
+            {{ lost_device.model }}
+        </p>
+
+        <p>
+            {{ lost_device.color }}
+        </p>
+
+    </div>
+
+
+    <div class="device-card">
+
+        <h2>
+            🟢 Found Device
+        </h2>
+
+        <p>
+            {{ found_device.brand }}
+            {{ found_device.model }}
+        </p>
+
+        <p>
+            {{ found_device.color }}
+        </p>
+
+    </div>
+
+
+    <div class="device-card">
+
+        <h2>
+            📩 Recovery Request
+        </h2>
+
+        <p>
+            <b>Requester:</b>
+            {{ recovery_case.requester_name }}
+        </p>
+
+        <p>
+            <b>Reason:</b>
+            {{ recovery_case.reason }}
+        </p>
+
+    </div>
+
+
+    {% if recovery_case.status == "PENDING" %}
+
+        <div class="device-card">
+
+            <h2>
+                🔒 Contact Details Protected
+            </h2>
+
+            <p>
+                The found person's contact details are
+                hidden until this recovery request is accepted.
+            </p>
+
+            <a href="/case/{{ recovery_case.id }}/accept">
+
+                <button>
+                    ✅ Accept Recovery
+                </button>
+
+            </a>
+
+            <a href="/case/{{ recovery_case.id }}/reject">
+
+                <button>
+                    ❌ Reject Recovery
+                </button>
+
+            </a>
+
+        </div>
+
+
+    {% elif recovery_case.status == "APPROVED" %}
+
+        <div class="device-card">
+
+            <h2>
+                ✅ Recovery Approved
+            </h2>
+
+            <p>
+                Contact details can now be shared for
+                arranging the return of the device.
+            </p>
+
+
+            <hr>
+
+
+            <h3>
+                🔴 Lost Device Reporter
+            </h3>
+
+            <p>
+                <b>Name:</b>
+                {{ recovery_case.requester_name }}
+            </p>
+
+            <p>
+                <b>Email:</b>
+                {{ recovery_case.requester_email }}
+            </p>
+
+            <p>
+                <b>Phone:</b>
+                {{ recovery_case.requester_phone }}
+            </p>
+
+
+            <hr>
+
+
+            <h3>
+                🟢 Found Device Reporter
+            </h3>
+
+            {% if found_contact %}
+
+                <p>
+                    <b>Name:</b>
+                    {{ found_contact.name }}
+                </p>
+
+                <p>
+                    <b>Email:</b>
+                    {{ found_contact.email }}
+                </p>
+
+                <p>
+                    <b>Phone:</b>
+                    {{ found_contact.phone }}
+                </p>
+
+            {% else %}
+
+                <p>
+                    Found reporter contact details
+                    are not available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+    {% elif recovery_case.status == "REJECTED" %}
+
+        <div class="device-card">
+
+            <h2>
+                ❌ Recovery Request Rejected
+            </h2>
+
+            <p>
+                The found-device reporter rejected this
+                recovery request.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/recovery-cases">
+
+        <button>
+            📩 Recovery Cases
+        </button>
+
+    </a>
+
+
+    <a href="/dashboard">
+
+        <button>
+            📊 Dashboard
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

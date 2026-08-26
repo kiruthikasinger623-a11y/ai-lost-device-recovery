@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#111827">
+
+    <link
+        rel="manifest"
+        href="{{ url_for('static', filename='manifest.json') }}"
+    >
+
+    <title>AI Lost Device Recovery</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+
+        <div class="brand">
+            🔍 DeviceRecovery
+        </div>
+
+        {% if user %}
+
+            <a href="/logout" class="top-link">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="/login" class="top-link">
+                Login
+            </a>
+
+        {% endif %}
+
+    </header>
+
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                🤖 AI Powered Recovery Platform
+            </span>
+
+            <h1>
+                Lost Your Device?
+                <br>
+                Let AI Help You Find It.
+            </h1>
+
+            <p class="hero-text">
+                Report lost or found electronic devices,
+                discover intelligent matches and recover
+                your device safely.
+            </p>
+
+
+            {% if user %}
+
+                <div class="welcome-box">
+
+                    <p>
+                        Welcome back,
+                        <strong>{{ user.name }}</strong> 👋
+                    </p>
+
+                </div>
+
+
+                <div class="action-grid">
+
+                    <a href="/my-reports"
+                       class="action-card">
+
+                        <span>📱</span>
+
+                        <h3>
+                            My Reports
+                        </h3>
+
+                        <p>
+                            View your lost and found reports.
+                        </p>
+
+                    </a>
+
+
+                    <a href="/my-cases"
+                       class="action-card">
+
+                        <span>📩</span>
+
+                        <h3>
+                            Recovery Cases
+                        </h3>
+
+                        <p>
+                            Track your recovery requests.
+                        </p>
+
+                    </a>
+
+
+                    <a href="/dashboard"
+                       class="action-card">
+
+                        <span>📊</span>
+
+                        <h3>
+                            My Dashboard
+                        </h3>
+
+                        <p>
+                            View your activity and status.
+                        </p>
+
+                    </a>
+
+
+                    <a href="/devices"
+                       class="action-card">
+
+                        <span>🔎</span>
+
+                        <h3>
+                            Search Devices
+                        </h3>
+
+                        <p>
+                            Browse available lost and found reports.
+                        </p>
+
+                    </a>
+
+                </div>
+
+
+                <a
+                    href="/devices"
+                    class="primary-button"
+                >
+                    🔎 Find a Possible Match
+                </a>
+
+
+            {% else %}
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="/register"
+                        class="primary-button"
+                    >
+                        🚀 Get Started
+                    </a>
+
+                    <a
+                        href="/login"
+                        class="secondary-button"
+                    >
+                        🔐 Login
+                    </a>
+
+                </div>
+
+
+                <div class="action-grid">
+
+                    <div class="action-card">
+
+                        <span>📱</span>
+
+                        <h3>
+                            Report
+                        </h3>
+
+                        <p>
+                            Submit a lost or found device.
+                        </p>
+
+                    </div>
+
+
+                    <div class="action-card">
+
+                        <span>🤖</span>
+
+                        <h3>
+                            AI Match
+                        </h3>
+
+                        <p>
+                            Compare device details and images.
+                        </p>
+
+                    </div>
+
+
+                    <div class="action-card">
+
+                        <span>📩</span>
+
+                        <h3>
+                            Recover
+                        </h3>
+
+                        <p>
+                            Create a secure recovery request.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI-Based Lost Device Recovery Platform
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener(
+        "load",
+        function () {
+
+            navigator.serviceWorker.register(
+                "/sw.js"
+            ).catch(
+                function (error) {
+
+                    console.log(
+                        "Service Worker registration failed:",
+                        error
+                    );
+
+                }
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

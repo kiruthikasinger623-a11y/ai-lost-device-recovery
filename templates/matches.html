@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Matching Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        🤖 AI Matching Results
+    </h1>
+
+
+    <div class="device-card">
+
+        <h2>
+            Your Device
+        </h2>
+
+        <img
+            src="{{ url_for('uploaded_file', filename=device.image_filename) }}"
+            alt="Your Device"
+            class="device-image"
+        >
+
+        <p>
+            <b>Report ID:</b>
+            #{{ device.id }}
+        </p>
+
+        <p>
+            <b>Status:</b>
+            {{ device.status }}
+        </p>
+
+        <p>
+            <b>Device:</b>
+            {{ device.device_type }}
+        </p>
+
+        <p>
+            <b>Brand:</b>
+            {{ device.brand }}
+        </p>
+
+        <p>
+            <b>Model:</b>
+            {{ device.model }}
+        </p>
+
+        <p>
+            <b>Color:</b>
+            {{ device.color }}
+        </p>
+
+    </div>
+
+
+    <h2>
+        🔍 Possible Matches
+    </h2>
+
+
+    {% if matches %}
+
+        {% for match in matches %}
+
+            <div class="device-card">
+
+                <h3>
+                    Match #{{ loop.index }}
+                </h3>
+
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=match.device.image_filename) }}"
+                    alt="Possible Match"
+                    class="device-image"
+                >
+
+
+                <p>
+                    <b>Found Report ID:</b>
+                    #{{ match.device.id }}
+                </p>
+
+                <p>
+                    <b>Device:</b>
+                    {{ match.device.device_type }}
+                </p>
+
+                <p>
+                    <b>Brand:</b>
+                    {{ match.device.brand }}
+                </p>
+
+                <p>
+                    <b>Model:</b>
+                    {{ match.device.model }}
+                </p>
+
+                <p>
+                    <b>Color:</b>
+                    {{ match.device.color }}
+                </p>
+
+                <hr>
+
+
+                <p>
+                    📱 Device Type Match:
+                    <b>
+                        {{ match.device_type_score }}%
+                    </b>
+                </p>
+
+
+                <p>
+                    🏷️ Brand Match:
+                    <b>
+                        {{ match.brand_score }}%
+                    </b>
+                </p>
+
+
+                <p>
+                    🔢 Model Match:
+                    <b>
+                        {{ match.model_score }}%
+                    </b>
+                </p>
+
+
+                <p>
+                    🎨 Color Match:
+                    <b>
+                        {{ match.color_score }}%
+                    </b>
+                </p>
+
+
+                <p>
+                    🖼️ Image Similarity:
+                    <b>
+                        {{ match.image_score }}%
+                    </b>
+                </p>
+
+
+                <h2>
+                    🎯 Overall Match:
+                    {{ match.overall_score }}%
+                </h2>
+
+
+                {% if match.overall_score >= 80 %}
+
+                    <p>
+                        🟢 <b>High Match</b>
+                    </p>
+
+                    <a
+                        href="/claim/{{ device.id }}/{{ match.device.id }}"
+                    >
+
+                        <button>
+                            ✅ Create Recovery Request
+                        </button>
+
+                    </a>
+
+
+                {% elif match.overall_score >= 50 %}
+
+                    <p>
+                        🟡
+                        <b>
+                            Possible Match - Verify Carefully
+                        </b>
+                    </p>
+
+                    <a
+                        href="/claim/{{ device.id }}/{{ match.device.id }}"
+                    >
+
+                        <button>
+                            📩 Create Recovery Request
+                        </button>
+
+                    </a>
+
+
+                {% else %}
+
+                    <p>
+                        🔴 <b>Low Match</b>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="device-card">
+
+            <p>
+                No opposite device reports found.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <br>
+
+
+    <a href="/devices">
+
+        <button>
+            ← Back to Device Reports
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

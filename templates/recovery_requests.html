@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recovery Requests</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📩 Recovery Requests
+    </h1>
+
+
+    {% if requests %}
+
+        {% for item in requests %}
+
+            <div class="device-card">
+
+                <h2>
+                    Request #{{ item.id }}
+                </h2>
+
+                <p>
+                    <b>Requester:</b>
+                    {{ item.requester_name }}
+                </p>
+
+                <p>
+                    <b>Email:</b>
+                    {{ item.requester_email }}
+                </p>
+
+                <p>
+                    <b>Phone:</b>
+                    {{ item.requester_phone }}
+                </p>
+
+                <p>
+                    <b>Reason:</b>
+                    {{ item.reason }}
+                </p>
+
+                <p>
+                    <b>Status:</b>
+                    🟡 {{ item.status }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="device-card">
+
+            <h2>
+                No recovery requests yet.
+            </h2>
+
+        </div>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/dashboard">
+
+        <button>
+            📊 Dashboard
+        </button>
+
+    </a>
+
+
+    <a href="/">
+
+        <button>
+            ← Home
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

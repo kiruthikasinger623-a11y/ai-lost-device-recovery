@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Recovery Request</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📩 Recovery Request
+    </h1>
+
+
+    <div class="device-card">
+
+        <h2>
+            🔴 Lost Device
+        </h2>
+
+        <img
+            src="{{ url_for('uploaded_file', filename=lost_device.image_filename) }}"
+            alt="Lost Device"
+            class="device-image"
+        >
+
+        <p>
+            <b>Report ID:</b>
+            #{{ lost_device.id }}
+        </p>
+
+        <p>
+            <b>
+                {{ lost_device.brand }}
+                {{ lost_device.model }}
+            </b>
+        </p>
+
+    </div>
+
+
+    <div class="device-card">
+
+        <h2>
+            🟢 Found Device
+        </h2>
+
+        <img
+            src="{{ url_for('uploaded_file', filename=found_device.image_filename) }}"
+            alt="Found Device"
+            class="device-image"
+        >
+
+        <p>
+            <b>Report ID:</b>
+            #{{ found_device.id }}
+        </p>
+
+        <p>
+            <b>
+                {{ found_device.brand }}
+                {{ found_device.model }}
+            </b>
+        </p>
+
+    </div>
+
+
+    <p>
+        Your request will be sent to the person who
+        reported the found device. Their contact details
+        will remain private until they approve the request.
+    </p>
+
+
+    <form
+        method="POST"
+        action="/claim/{{ lost_device.id }}/{{ found_device.id }}"
+    >
+
+        <label>
+            Your Name
+        </label>
+
+        <input
+            type="text"
+            name="requester_name"
+            placeholder="Enter your name"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="requester_email"
+            placeholder="Enter your email"
+            required
+        >
+
+
+        <label>
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            name="requester_phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+
+        <label>
+            Why do you believe this is your device?
+        </label>
+
+        <textarea
+            name="reason"
+            rows="5"
+            placeholder="Mention private identifying details."
+            required
+        ></textarea>
+
+
+        <button type="submit">
+            📩 Submit Recovery Request
+        </button>
+
+    </form>
+
+
+    <br>
+
+    <a href="/devices">
+
+        <button>
+            ← Back to Devices
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

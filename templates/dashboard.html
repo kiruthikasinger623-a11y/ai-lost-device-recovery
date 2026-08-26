@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Device Recovery Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        🔍 AI Device Recovery
+    </h1>
+
+    <p>
+        Lost & Found Device Dashboard
+    </p>
+
+
+    <div class="device-card">
+
+        <h2>
+            📊 Statistics
+        </h2>
+
+        <p>
+            <b>Total Reports:</b>
+            {{ total_devices }}
+        </p>
+
+        <p>
+            🔴 <b>Lost Devices:</b>
+            {{ lost_count }}
+        </p>
+
+        <p>
+            🟢 <b>Found Devices:</b>
+            {{ found_count }}
+        </p>
+
+        <p>
+            🟡 <b>Pending Cases:</b>
+            {{ pending_cases }}
+        </p>
+
+        <p>
+            🟢 <b>Approved Cases:</b>
+            {{ approved_cases }}
+        </p>
+
+        <p>
+            ✅ <b>Recovered Cases:</b>
+            {{ recovered_cases }}
+        </p>
+
+    </div>
+
+
+    <a href="/">
+
+        <button>
+            ➕ Submit Device Report
+        </button>
+
+    </a>
+
+
+    <a href="/devices">
+
+        <button>
+            📱 View Devices
+        </button>
+
+    </a>
+
+
+    <a href="/admin/login">
+
+        <button>
+            👨‍💼 Admin Login
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
